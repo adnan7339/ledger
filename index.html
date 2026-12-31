@@ -189,40 +189,6 @@ td:first-child,td:nth-child(2){color:var(--navy);font-weight:600}
       </button>
       <div class="nav-dd-menu" id="navDdMenu" role="menu">
         <a role="menuitem" href="https://bopaccount.vercel.app">BOP Account List <span class="nd-badge">Update</span></a>
-      </div>
-    </div>
-  </nav>
-  <style>
-    .nav-dd{position:relative;display:inline-block;}
-    .nav-dd-btn{
-      display:inline-flex;align-items:center;gap:10px;cursor:pointer;
-      padding:12px 26px;border-radius:100px;font-weight:700;font-size:0.95rem;color:#fff;
-      background:linear-gradient(135deg,var(--navy),var(--navy-light));
-      border:1px solid rgba(255,255,255,0.25);
-      box-shadow:0 4px 18px rgba(10,132,255,0.6);font-family:inherit;
-    }
-    .nav-dd-btn .nav-dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:0.8;}
-    .nav-caret{transition:transform .25s;}
-    .nav-dd.open .nav-caret{transform:rotate(180deg);}
-    .nav-dd-menu{
-      display:none;position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);
-      min-width:270px;max-width:92vw;z-index:1000;padding:8px;
-      background:rgba(10,20,45,0.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-      border:1px solid rgba(255,255,255,0.25);border-radius:18px;
-      box-shadow:0 12px 32px rgba(0,0,0,0.45);
-    }
-    .nav-dd.open .nav-dd-menu{display:block;}
-    .nav-dd-menu a{
-      display:flex;align-items:center;justify-content:space-between;gap:10px;
-      padding:11px 16px;border-radius:12px;color:#fff;text-decoration:none;
-      font-weight:600;font-size:0.9rem;
-    }
-    .nav-dd-menu a:hover{background:rgba(255,255,255,0.18);}
-    .nd-badge{background:red;color:#fff;font-size:10px;font-weight:bold;padding:1px 6px;border-radius:8px;animation:ndPulse 1.2s infinite;white-space:nowrap;}
-    @keyframes ndPulse{0%,100%{opacity:1;}50%{opacity:.35;}}
-  </style>
-  </button>
-      <div class="nav-dd-menu" id="navDdMenu" role="menu">
         <a role="menuitem" href="https://cheque-nu.vercel.app/">Cheque & PIN Code List <span class="nd-badge">Update</span></a>
       </div>
     </div>
