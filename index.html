@@ -189,7 +189,7 @@ td:first-child,td:nth-child(2){color:var(--navy);font-weight:600}
       </button>
       <div class="nav-dd-menu" id="navDdMenu" role="menu">
         <a role="menuitem" href="https://bopaccount.vercel.app">BOP Account List <span class="nd-badge">Update</span></a>
-        <a role="menuitem" href="https://cheque-nu.vercel.app/">Cheque & PIN Code List <span class="nd-badge">Update</span></a>
+        <a role="menuitem" href="https://cheque-nu.vercel.app/">Cheque &amp; PIN Code List <span class="nd-badge">Update</span></a>
         <a role="menuitem" href="https://pincode-tau.vercel.app/">Overall PIN Code List <span class="nd-badge">Update</span></a>
       </div>
     </div>
@@ -222,12 +222,22 @@ td:first-child,td:nth-child(2){color:var(--navy);font-weight:600}
     .nav-dd-menu a:hover{background:rgba(255,255,255,0.18);}
     .nd-badge{background:red;color:#fff;font-size:10px;font-weight:bold;padding:1px 6px;border-radius:8px;animation:ndPulse 1.2s infinite;white-space:nowrap;}
     @keyframes ndPulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+    .site-nav{display:flex;justify-content:center;width:100%;}
+    @media(max-width:768px){
+      .nav-dd.open::before{content:'';position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:999;}
+      .nav-dd-menu{
+        position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+        width:calc(100vw - 32px);max-width:340px;min-width:0;
+        max-height:80vh;overflow-y:auto;
+      }
+      .nav-dd-menu a{padding:14px 16px;}
+    }
   </style>
   <script>
     (function(){
       var dd=document.getElementById('navDd'),btn=document.getElementById('navDdBtn');
       btn.addEventListener('click',function(e){e.stopPropagation();var o=dd.classList.toggle('open');btn.setAttribute('aria-expanded',o);});
-      document.addEventListener('click',function(e){if(!dd.contains(e.target)){dd.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
+      document.addEventListener('click',function(e){if(!dd.contains(e.target)||e.target===dd){dd.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
       document.addEventListener('keydown',function(e){if(e.key==='Escape'){dd.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
     })();
   </script>
